@@ -13,3 +13,7 @@ body,
 body {
   @apply bg-slate-50 text-slate-800 antialiased;
 }
+
+input[type='checkbox'] {
+  accent-color: var(--color-indigo-600);
+}
