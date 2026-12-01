@@ -5,6 +5,7 @@ import LoginPage from './pages/LoginPage'
 import NewTicketPage from './pages/NewTicketPage'
 import NotFoundPage from './pages/NotFoundPage'
 import RegisterPage from './pages/RegisterPage'
+import TicketDetailPage from './pages/TicketDetailPage'
 import TicketsPage from './pages/TicketsPage'
 
 const router = createBrowserRouter([
@@ -19,6 +20,7 @@ const router = createBrowserRouter([
           { path: '/', element: <div>Home</div> },
           { path: '/tickets', element: <TicketsPage /> },
           { path: '/tickets/new', element: <NewTicketPage /> },
+          { path: '/tickets/:id', element: <TicketDetailPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
       },
