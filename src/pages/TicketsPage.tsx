@@ -14,7 +14,7 @@ import { useDebounced } from '../lib/useDebounced'
 const PAGE_SIZE = 15
 
 const SORTS = [
-  { value: 'updatedAt,desc', label: 'Recently updated' },
+  { value: 'updatedAt,desc', label: 'Last updated' },
   { value: 'createdAt,desc', label: 'Newest first' },
   { value: 'createdAt,asc', label: 'Oldest first' },
   { value: 'priority,desc', label: 'Highest priority' },
@@ -108,7 +108,7 @@ export default function TicketsPage() {
             <Search className="pointer-events-none absolute top-2.5 left-3 size-4 text-slate-400" />
             <Input
               className="pl-9"
-              placeholder="Search by title, description or reference (FD-00012)"
+              placeholder="Search tickets or a reference like FD-00012"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />

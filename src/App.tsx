@@ -1,17 +1,34 @@
-import { createBrowserRouter, RouterProvider } from 'react-router'
+import { lazy, Suspense } from 'react'
+import { createBrowserRouter, Outlet, RouterProvider } from 'react-router'
 import { RequireAuth, RequirePermission } from './auth/RequireAuth'
 import { Layout } from './components/Layout'
-import AccountPage from './pages/AccountPage'
-import RolesPage from './pages/admin/RolesPage'
-import UsersPage from './pages/admin/UsersPage'
-import DashboardPage from './pages/DashboardPage'
-import HomePage from './pages/HomePage'
+import { Spinner } from './components/ui'
 import LoginPage from './pages/LoginPage'
-import NewTicketPage from './pages/NewTicketPage'
 import NotFoundPage from './pages/NotFoundPage'
 import RegisterPage from './pages/RegisterPage'
-import TicketDetailPage from './pages/TicketDetailPage'
-import TicketsPage from './pages/TicketsPage'
+
+const HomePage = lazy(() => import('./pages/HomePage'))
+const TicketsPage = lazy(() => import('./pages/TicketsPage'))
+const NewTicketPage = lazy(() => import('./pages/NewTicketPage'))
+const TicketDetailPage = lazy(() => import('./pages/TicketDetailPage'))
+const DashboardPage = lazy(() => import('./pages/DashboardPage'))
+const UsersPage = lazy(() => import('./pages/admin/UsersPage'))
+const RolesPage = lazy(() => import('./pages/admin/RolesPage'))
+const AccountPage = lazy(() => import('./pages/AccountPage'))
+
+function Lazy() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex justify-center py-24">
+          <Spinner />
+        </div>
+      }
+    >
+      <Outlet />
+    </Suspense>
+  )
+}
 
 const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -22,24 +39,29 @@ const router = createBrowserRouter([
       {
         element: <Layout />,
         children: [
-          { path: '/', element: <HomePage /> },
           {
-            element: <RequirePermission permission="DASHBOARD_VIEW" />,
-            children: [{ path: '/dashboard', element: <DashboardPage /> }],
+            element: <Lazy />,
+            children: [
+              { path: '/', element: <HomePage /> },
+              { path: '/tickets', element: <TicketsPage /> },
+              { path: '/tickets/new', element: <NewTicketPage /> },
+              { path: '/tickets/:id', element: <TicketDetailPage /> },
+              { path: '/account', element: <AccountPage /> },
+              {
+                element: <RequirePermission permission="DASHBOARD_VIEW" />,
+                children: [{ path: '/dashboard', element: <DashboardPage /> }],
+              },
+              {
+                element: <RequirePermission permission="USER_MANAGE" />,
+                children: [{ path: '/admin/users', element: <UsersPage /> }],
+              },
+              {
+                element: <RequirePermission permission="ROLE_MANAGE" />,
+                children: [{ path: '/admin/roles', element: <RolesPage /> }],
+              },
+              { path: '*', element: <NotFoundPage /> },
+            ],
           },
-          {
-            element: <RequirePermission permission="USER_MANAGE" />,
-            children: [{ path: '/admin/users', element: <UsersPage /> }],
-          },
-          {
-            element: <RequirePermission permission="ROLE_MANAGE" />,
-            children: [{ path: '/admin/roles', element: <RolesPage /> }],
-          },
-          { path: '/account', element: <AccountPage /> },
-          { path: '/tickets', element: <TicketsPage /> },
-          { path: '/tickets/new', element: <NewTicketPage /> },
-          { path: '/tickets/:id', element: <TicketDetailPage /> },
-          { path: '*', element: <NotFoundPage /> },
         ],
       },
     ],
