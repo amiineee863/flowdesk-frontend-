@@ -1,6 +1,8 @@
 import { createBrowserRouter, RouterProvider } from 'react-router'
-import { RequireAuth } from './auth/RequireAuth'
+import { RequireAuth, RequirePermission } from './auth/RequireAuth'
 import { Layout } from './components/Layout'
+import DashboardPage from './pages/DashboardPage'
+import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import NewTicketPage from './pages/NewTicketPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -17,7 +19,11 @@ const router = createBrowserRouter([
       {
         element: <Layout />,
         children: [
-          { path: '/', element: <div>Home</div> },
+          { path: '/', element: <HomePage /> },
+          {
+            element: <RequirePermission permission="DASHBOARD_VIEW" />,
+            children: [{ path: '/dashboard', element: <DashboardPage /> }],
+          },
           { path: '/tickets', element: <TicketsPage /> },
           { path: '/tickets/new', element: <NewTicketPage /> },
           { path: '/tickets/:id', element: <TicketDetailPage /> },

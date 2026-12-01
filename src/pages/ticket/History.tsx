@@ -37,6 +37,7 @@ function describe(e: HistoryEntry) {
         </>
       )
     case 'ASSIGNED':
+      if (e.newValue === e.actor.fullName) return <>took the ticket</>
       return (
         <>
           assigned the ticket to <span className="font-medium text-slate-900">{e.newValue}</span>

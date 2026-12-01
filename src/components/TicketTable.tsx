@@ -5,11 +5,21 @@ import { formatShortDate, label, timeAgo } from '../lib/format'
 import { Avatar, OverdueBadge, PriorityBadge, StatusBadge } from './badges'
 import { EmptyState } from './ui'
 
-export function TicketTable({ tickets, showRequester = true }: { tickets: TicketSummary[]; showRequester?: boolean }) {
+export function TicketTable({
+  tickets,
+  showRequester = true,
+  emptyTitle = 'No tickets found',
+  emptyHint = 'Try changing the filters.',
+}: {
+  tickets: TicketSummary[]
+  showRequester?: boolean
+  emptyTitle?: string
+  emptyHint?: string
+}) {
   const navigate = useNavigate()
 
   if (!tickets.length) {
-    return <EmptyState icon={<Inbox className="size-10" />} title="No tickets found" description="Try changing the filters." />
+    return <EmptyState icon={<Inbox className="size-10" />} title={emptyTitle} description={emptyHint} />
   }
 
   return (

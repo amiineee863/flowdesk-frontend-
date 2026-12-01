@@ -70,6 +70,7 @@ export default function TicketsPage() {
     unassigned: assignee === 'none' || undefined,
     assigneeId: /^\d+$/.test(assignee) ? assignee : undefined,
     overdue: overdue || undefined,
+    mine: params.get('mine') === '1' || undefined,
     page,
     size: PAGE_SIZE,
     sort,
@@ -85,7 +86,7 @@ export default function TicketsPage() {
   const toggle = (key: 'status' | 'priority', value: string, current: string[]) =>
     update({ [key]: current.includes(value) ? current.filter((v) => v !== value) : [...current, value] })
 
-  const hasFilters = status.length || priority.length || category || assignee || overdue || params.get('q')
+  const hasFilters = status.length || priority.length || category || assignee || overdue || params.get('q') || params.get('mine')
 
   return (
     <>
@@ -113,7 +114,7 @@ export default function TicketsPage() {
             />
           </div>
           <div className="grid grid-cols-2 gap-3 sm:flex">
-            <Select value={category} onChange={(e) => update({ category: e.target.value })} aria-label="Category">
+            <Select value={category} onChange={(e) => update({ category: e.target.value })} aria-label="Category" className="sm:min-w-40">
               <option value="">All categories</option>
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -133,7 +134,7 @@ export default function TicketsPage() {
                 ))}
               </Select>
             )}
-            <Select value={sort} onChange={(e) => update({ sort: e.target.value })} aria-label="Sort">
+            <Select value={sort} onChange={(e) => update({ sort: e.target.value })} aria-label="Sort" className="sm:min-w-44">
               {SORTS.map((s) => (
                 <option key={s.value} value={s.value}>
                   {s.label}
