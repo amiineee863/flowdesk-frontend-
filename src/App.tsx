@@ -4,6 +4,7 @@ import { Layout } from './components/Layout'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
 import RegisterPage from './pages/RegisterPage'
+import TicketsPage from './pages/TicketsPage'
 
 const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -15,6 +16,7 @@ const router = createBrowserRouter([
         element: <Layout />,
         children: [
           { path: '/', element: <div>Home</div> },
+          { path: '/tickets', element: <TicketsPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
       },
